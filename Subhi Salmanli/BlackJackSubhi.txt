@@ -1,0 +1,87 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+int get_card() {
+    return rand() % 11 + 1;   
+}
+
+int main() {
+    int playerTotal = 0;     
+    int computerTotal = 0;  
+    char choice;            
+
+    srand(time(NULL));
+
+    int card;
+
+    card = get_card();
+    playerTotal += card;
+    printf("Вам выпала карта: %d\n", card);
+
+    card = get_card();
+    playerTotal += card;
+    printf("Вам выпала карта: %d\n", card);
+
+    printf("Ваша текущая сумма: %d\n\n", playerTotal);
+
+    card = get_card();
+    computerTotal += card;
+
+    card = get_card();
+    computerTotal += card;
+
+    printf("Компьютер получил 2 карты\n");
+    printf("Сумма компьютера (пока скрыта): ??\n\n");
+
+    while (1) {
+        printf("Хотите взять ещё карту? (h - yes / s - stop): ");
+        scanf(" %c", &choice);
+
+        if (choice == 'h' || choice == 'H') {
+            card = get_card();
+            playerTotal += card;
+            printf("Вам выпала карта: %d\n", card);
+            printf("Ваша сумма сейчас: %d\n\n", playerTotal);
+
+            if (playerTotal > 21) {
+                printf("Вы перебрали (>21)\n");
+                printf("Компьютер выигрывает\n");
+                return 0;
+            }
+        } else if (choice == 's' || choice == 'S') {
+            break;
+        } else {
+            printf("Неверный выбор, попробуйте ещё раз\n");
+        }
+    }
+
+    printf("\nХод компьютера...\n");
+    printf("Начальная сумма компьютера: %d\n", computerTotal);
+
+    while (computerTotal < 17) {
+        card = get_card();
+        computerTotal += card;
+        printf("Компьютеру выпала карта: %d, сумма стала: %d\n", card, computerTotal);
+    }
+
+    if (computerTotal > 21) {
+        printf("\nКомпьютер перебрал (>21)\n");
+        printf("Вы выиграли\n");
+        return 0;
+    }
+
+    printf("\nИтоги:\n");
+    printf("Ваша сумма: %d\n", playerTotal);
+    printf("Сумма компьютера: %d\n", computerTotal);
+
+    if (playerTotal > computerTotal) {
+        printf("Вы выиграли\n");
+    } else if (playerTotal < computerTotal) {
+        printf("Компьютер выиграл\n");
+    } else {
+        printf("Ничья\n");
+    }
+
+    return 0;
+}
