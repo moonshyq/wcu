@@ -1,0 +1,31 @@
+#include <stdio.h>
+
+double convert(double tomul, double value) {
+    printf("Course: %f\n", tomul);   
+    return value / tomul;
+}
+
+int main() {
+    double values[5] = { 1.7, 2, 0.0041, 0.24, 0.46 };
+    int menu;
+    double value;
+
+    while (1) {
+        printf("Write a number: ");
+        scanf("%lf", &value);  
+
+        printf("Write to convert: \n");
+        printf("1.USD  2.EURO  3.LIRA  4.UAH  5.DIRHAM\n");
+        scanf("%d", &menu);
+
+        if (menu <= 0 || menu > 5) {
+            printf("No such option\n");
+            break;
+        }
+
+        double result = convert(values[menu - 1], value);
+        printf("Result: %f\n", result);   
+    }
+
+    return 0;
+}
